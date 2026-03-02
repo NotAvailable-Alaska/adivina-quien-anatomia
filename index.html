@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Adivina Quién Anatomía</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+<header>
+<h1>Adivina Quién Anatomía</h1>
+<div class="logo"><img src="logoe.png" height="100px" width="100%"></div>
+</header>
+
+<main>
+<section id="inicio">
+<h2>¿Qué deseas jugar?</h2>
+<button onclick="seleccionarCategoria('organos')">Órganos</button>
+<button onclick="seleccionarCategoria('huesos')">Huesos</button>
+</section>
+
+<section id="modo" class="oculto">
+<h2>Selecciona modo</h2>
+<button onclick="modoBot()">Jugar vs Bot</button>
+<button onclick="crearSala()">Crear sala</button>
+<button onclick="unirseSala()">Unirse a sala</button>
+</section>
+
+<section id="juego" class="oculto">
+
+<div class="top-bar">
+<div class="puntaje-box">
+Puntaje: <span id="puntaje">0</span>
+</div>
+
+<div class="carta-box">
+Tu carta: <span id="miCarta">-</span>
+</div>
+
+<div class="botones-top">
+<button onclick="volverInicio()">🏠</button>
+<button onclick="reiniciar()">🔄</button>
+</div>
+</div>
+
+<div class="preguntas">
+<select id="listaPreguntas"></select>
+<button onclick="hacerPregunta()">Preguntar</button>
+</div>
+
+<div id="tablero" class="tablero"></div>
+
+</section>
+</main>
+
+<footer>
+© 2026 Adivínalo! | Proyecto Educativo
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
