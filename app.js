@@ -100,6 +100,46 @@ function modoBot(){
     cargarPreguntas();
 }
 
+function crearSala() {
+    const salaId = Math.random().toString(36).substring(2, 8);
+    db.collection("salas").doc(salaId).set({
+        categoria: categoria,
+        jugadores: [],
+        estado: "esperando" 
+    }).then(() => {
+        alert("Sala creada: " + salaId + "\nComparte este código con tu amigo");
+        unirseSala(salaId); 
+    }).catch(err => console.error(err));
+}
+
+function unirseSala(codigo = null) {
+    let salaId = codigo;
+    if (!salaId) {
+        salaId = prompt("Ingresa el código de la sala:");
+        if (!salaId) return;
+    }
+
+    const salaRef = db.collection("salas").doc(salaId);
+    salaRef.get().then(doc => {
+        if (!doc.exists) {
+            alert("Sala no encontrada");
+            return;
+        }
+
+        const salaData = doc.data();
+        if (salaData.jugadores.length >= 2) {
+            alert("Sala llena");
+            return;
+        }
+
+        salaRef.update({
+            jugadores: firebase.firestore.FieldValue.arrayUnion("jugador1") 
+        }).then(() => {
+            alert("¡Te uniste a la sala! Esperando al otro jugador...");
+        });
+    }).catch(err => console.error(err));
+}
+
 function generarTablero(){
     const tablero=document.getElementById("tablero");
     tablero.innerHTML="";
